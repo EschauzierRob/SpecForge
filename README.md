@@ -81,6 +81,8 @@ v1.0 focuses on an MVP that can:
 5. Follow `docs/ai-overlay-sync-workflow.md` for any AI-assisted implementation so `specforge/overlay/local-dev.overlay.json` stays aligned with changed spec IDs.
 6. Add acceptance criteria for any new behavior before implementation.
 
+The planned Improvement Inbox, shared proposal review, and cross-project usage feedback loop are described in [Idea-to-Spec and Usage Feedback](docs/idea-to-spec-and-feedback.md). See the [restructuring report](docs/reports/idea-to-spec-restructuring.md) for preserved Spec Seeds requirements, capability ownership, delivery boundaries, and validation results. These capabilities are specified; product implementation remains backlog.
+
 ## Developer Workflow
 
 Use the CLI to inspect each pipeline stage locally:

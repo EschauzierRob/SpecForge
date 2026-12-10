@@ -27,11 +27,13 @@ Authoring flows that only validate after file write risk introducing broken hier
 - [ ] R1: Authoring validation checks required fields for the selected artifact type before save.
 - [ ] R2: Hierarchy constraints reject invalid parent/type combinations during create and edit flows.
 - [ ] R3: ID and path validation reject malformed or duplicate destinations before write.
+- [ ] R4: Proposal-driven authoring validates the combined candidate state and checks reviewed source revisions and destination capabilities before write.
 
 ## Acceptance Criteria
 - [ ] AC1: Missing required fields block save with specific messages.
 - [ ] AC2: Invalid parent assignments cannot be confirmed.
 - [ ] AC3: Duplicate or malformed IDs are rejected before disk mutation occurs.
+- [ ] AC4: Individually valid nodes that together create invalid relationships are blocked, and stale/read-only writes require remediation.
 
 ## Dependencies
 - F-0021
@@ -43,3 +45,4 @@ Authoring flows that only validate after file write risk introducing broken hier
 
 ## Notes
 This story brings canonical validation rules into the authoring workflow itself.
+F-0031 reuses these guardrails; it does not define a competing validator.

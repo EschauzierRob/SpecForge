@@ -1,4 +1,4 @@
-# Spec Authoring (Create & Edit)
+# Idea-to-Spec and Canonical Authoring
 
 ## ID
 E-0006
@@ -10,37 +10,36 @@ Epic
 None
 
 ## Summary
-Enable users to create and edit spec artifacts (epics, features, stories, tasks) directly within SpecForge, while maintaining canonical structure and separation from planning metadata.
+Capture potential improvements and develop them into reviewed canonical specifications through manual, external-agent, or native AI authoring paths.
 
 ## Problem / Context
-Currently:
-- specs must be created manually in files
-- structure consistency depends on discipline
-- onboarding new work is slow and error-prone
+Ideas need a lightweight home before requirements are authoritative. Canonical create/edit and proposal review must share the same hierarchy and write safeguards without mixing product intent with execution state.
 
 ## Goals
-- allow structured creation of new specs
-- enforce canonical schema
-- reduce format drift
-- integrate seamlessly with existing repos
+- Preserve ideas without prematurely committing implementation work.
+- Support reusable review and safe canonical creation and editing.
+- Keep AI assistance optional and retain human control.
 
 ## Non-goals
-- editing overlay metadata (handled separately)
-- full WYSIWYG editor for markdown (keep lightweight)
+- Editing planning overlays through authoring forms.
+- A full WYSIWYG editor or mandatory LLM integration.
 
 ## Requirements
-- [ ] R1: User can create Epic, Feature, Story, and Task artifacts that follow canonical schema, receive a unique ID, and are placed in the correct folder.
-- [ ] R2: User can edit title, description, requirements, acceptance criteria, and optional semantic dependencies.
-- [ ] R3: IDs follow a consistent pattern (`epic-XXXX`, `feature-XXXX`, `story-XXXX`, `task-XXXX`) and duplicates are prevented.
-- [ ] R4: User selects or confirms parent assignment and the system enforces valid hierarchy (Feature → Epic, Story → Feature, Task → Story).
-- [ ] R5: New specs use templates, are saved to the correct directory, and are immediately available in the UI.
-- [ ] R6: Required fields are validated before save, and missing fields block creation.
+- [ ] R1: Users can create Epic, Feature, Story, and Task artifacts with canonical structure, unique IDs, and correct placement.
+- [ ] R2: Users can edit supported canonical content, including title, summary/description, requirements, acceptance criteria, and semantic dependencies, without silently losing unsupported content.
+- [ ] R3: Canonical IDs use E/F/S/T-####; filenames and epic folders follow repository conventions and duplicates are prevented.
+- [ ] R4: Parent assignments are confirmed and enforce Epic -> Feature -> Story -> Task, with no skipped hierarchy levels.
+- [ ] R5: Canonical saves use templates and refresh available UI views after successful persistence.
+- [ ] R6: Missing required content or invalid hierarchy blocks canonical persistence.
+- [ ] R7: Potential improvements are captured outside canonical specs and remain useful without feedback collection or AI.
+- [ ] R8: Manual and agent-generated proposals share review, validation, explicit confirmation, and many-to-many traceability.
+- [ ] R9: Inbox disposition, proposal generation, spec incorporation, execution progress, and verified improvement remain distinct.
 
 ## Acceptance Criteria
-- [ ] AC1: User can create a new feature from the UI.
-- [ ] AC2: Resulting file is valid and correctly placed.
-- [ ] AC3: Spec appears immediately in tree view.
-- [ ] AC4: Structure remains consistent across repository.
+- [ ] AC1: A user can create a Feature through the UI and inspect its valid canonical file and refreshed tree entry.
+- [ ] AC2: A title and description can be captured without creating a canonical file or assigning an implementation status.
+- [ ] AC3: A reviewed proposal can create and modify several hierarchy-valid specs while preserving source links.
+- [ ] AC4: External-agent authoring works without native LLM credentials and cannot skip the confirmation gate.
 
 ## Dependencies
 - E-0001
@@ -49,9 +48,7 @@ Currently:
 - E-0004
 
 ## Open Questions
-- Should ID generation always be automatic, or should users be able to override suggested IDs with validation?
-- Should edit flows support batched multi-file changes, or be limited to single-artifact transactions initially?
+- None
 
 ## Notes
-This epic introduces controlled write capabilities for canonical spec artifacts while explicitly keeping planning overlay mutation out of scope.
-Decomposition spans AI-assisted seed authoring (`F-0018`), direct canonical creation (`F-0019`), canonical edit/save flows (`F-0020`), and authoring guardrails (`F-0021`).
+F-0030 owns the Improvement Inbox, F-0031 the proposal lifecycle, F-0018 AI expansion, F-0019 canonical creation, F-0020 canonical editing, and F-0021 shared guardrails. CLI/external-agent delivery precedes complete UI coverage; existing direct-authoring UI intent is retained. The former filename-shaped ID wording is corrected to the established canonical ID convention.

@@ -27,10 +27,12 @@ Canonical validation exists conceptually, but authoring flows need a focused pre
 - [ ] R1: The validation set covers required fields, hierarchy constraints, ID format, duplicate detection, and path rules.
 - [ ] R2: Blocking errors include precise field- or relationship-level remediation guidance.
 - [ ] R3: The task defines how errors are surfaced in create and edit flows before write confirmation.
+- [ ] R4: Extend the rule contract to combined proposal-state hierarchy/reference checks, reviewed source revision checks, and writable-source constraints.
 
 ## Acceptance Criteria
 - [ ] AC1: Implementers can tell which conditions must block save versus which can remain future warning-only behavior.
 - [ ] AC2: Error messaging guidance is concrete enough to keep users from guessing what to fix.
+- [ ] AC3: Examples distinguish malformed content, stale approval, invalid combined hierarchy, and read-only destination before persistence.
 
 ## Dependencies
 - S-0607
@@ -40,3 +42,4 @@ Canonical validation exists conceptually, but authoring flows need a focused pre
 
 ## Notes
 This task narrows repository validation concepts into authoring-time safeguards.
+F-0031 consumes these rules for all proposal producers.

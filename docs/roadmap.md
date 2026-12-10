@@ -102,3 +102,13 @@ Scope lock:
 - read-only execution slice inspection in CLI, API, and UI
 - bounded incidental work outside thematic slice WIP
 
+## Planned direction: Idea-to-Spec and Usage Feedback
+
+This direction is specified, not implemented, and does not change the existing release milestones above. See [the workflow contract](idea-to-spec-and-feedback.md) and [the restructuring report](reports/idea-to-spec-restructuring.md).
+
+- E-0006 adds the generic Improvement Inbox (F-0030), author-independent refinement/promotion (F-0031), and the refocused AI-Assisted Specification Expansion (F-0018).
+- E-0008 adds local usage observations and safe existing-consumer adoption (F-0032), plus selected transfer, agent-assisted analysis, and later usage confirmation (F-0033).
+- Start with independent inbox and observation capture, then explicit transfer and inbox enrichment, shared review/promotion, and manual later-use follow-up. This establishes the first complete loop using external agents and supported local operations.
+- Preserve existing direct UI authoring intent; focused context tooling, complete UI coverage, and native LLM expansion are subsequent increments. No native LLM or analysis service gates the initial route.
+- Reuse canonical validation, distributed tooling, and execution evidence; canonical creation/editing and proposal safeguards still require implementation. Generating specs does not establish implemented functionality or confirmed benefit.
+

@@ -27,10 +27,12 @@ Without a clear transaction and refresh model, successful saves may look stale a
 - [ ] R1: The save flow documents pre-write validation, write, post-write reload, and success/failure messaging stages.
 - [ ] R2: Failure paths distinguish between write failure and refresh failure.
 - [ ] R3: The refresh contract defines how newly created or edited artifacts become visible in the UI after save.
+- [ ] R4: Specify partial-application recovery or explicit applied/unapplied reporting for coherent multi-file proposals, with incorporation links withheld until canonical completion is established.
 
 ## Acceptance Criteria
 - [ ] AC1: The save lifecycle is documented clearly enough to implement deterministic success and failure UX.
 - [ ] AC2: Post-save visibility behavior is explicit for both create and edit operations.
+- [ ] AC3: The save contract covers intermediate file failure and saved-but-not-refreshed outcomes without false success or duplicate retry effects.
 
 ## Dependencies
 - S-0606
@@ -41,3 +43,4 @@ Without a clear transaction and refresh model, successful saves may look stale a
 
 ## Notes
 This task documents the write-loop behavior that keeps read views trustworthy.
+Apply the shared F-0021 safeguards; this task remains documentation-focused and does not implement transactions.

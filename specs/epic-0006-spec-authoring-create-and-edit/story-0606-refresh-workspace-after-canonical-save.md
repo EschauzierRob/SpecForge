@@ -27,11 +27,13 @@ Even when save succeeds, stale UI state can make users doubt whether the reposit
 - [ ] R1: Successful canonical saves trigger a workspace refresh or targeted reload that updates tree/detail surfaces.
 - [ ] R2: Newly created artifacts become selectable in the UI immediately after save.
 - [ ] R3: Save or refresh failures surface actionable messages and do not silently leave stale success state visible.
+- [ ] R4: Refresh failure after successful persistence is distinguished from write failure; proposal workflows retain an accurate application outcome and do not retry already applied changes blindly.
 
 ## Acceptance Criteria
 - [ ] AC1: Saving a new or edited artifact updates visible workspace state without a manual restart.
 - [ ] AC2: Newly created artifacts appear in the hierarchy after save.
 - [ ] AC3: Failed refresh behavior is distinguishable from successful save behavior.
+- [ ] AC4: A successful save followed by refresh failure reports saved-but-not-refreshed rather than implying the canonical write failed.
 
 ## Dependencies
 - F-0020
@@ -42,3 +44,4 @@ Even when save succeeds, stale UI state can make users doubt whether the reposit
 
 ## Notes
 This story closes the loop between canonical persistence and read-model visibility.
+The same persistence/refresh distinction applies when F-0031 coordinates several files.

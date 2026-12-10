@@ -35,3 +35,19 @@ Future capability to reconcile specs and overlay when IDs, paths, or structures 
 ## Local-First
 
 Operational mode where repositories and metadata are read from local filesystem sources before any remote integrations.
+
+## Improvement Inbox
+
+A planned generic project store for potential improvements outside canonical specs. Capturing, expanding, or incorporating an item into specs does not establish implemented work or verified benefit.
+
+## Specification Proposal
+
+A reviewable coherent set of new and modified canonical nodes, prepared by a human or agent outside canonical storage until explicitly confirmed. Shared refinement and promotion own the transition to canonical content.
+
+## Usage Observation
+
+A locally retained factual experience of using SpecForge, with optional evidence and separately identified interpretation. It can describe friction, missing support, or a successful practice; it is not automatically a proposal or execution evidence.
+
+## Usage Follow-up
+
+A later assessment of whether a delivered change addressed its original usage problem: resolved, partially resolved, still present, or not retested. It remains separate from implementation slice closure.

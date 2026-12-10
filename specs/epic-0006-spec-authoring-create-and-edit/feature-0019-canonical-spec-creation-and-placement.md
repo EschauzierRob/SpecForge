@@ -29,11 +29,13 @@ Direct spec authoring is a core promise of the epic, but the current decompositi
 - [ ] R2: Creation uses the canonical template shape for the selected type and captures required fields before save.
 - [ ] R3: The system suggests or assigns a unique ID and computes the correct destination path from the selected type and parent.
 - [ ] R4: Invalid parent/type combinations are blocked before a file is written.
+- [ ] R5: Canonical creation exposes a reusable contract for F-0031 proposals and non-UI agent workflows, retaining canonical templates, ID allocation, valid placement, and source write-capability checks.
 
 ## Acceptance Criteria
 - [ ] AC1: A user can create a new canonical artifact without manually creating the markdown file first.
 - [ ] AC2: The saved artifact lands in the correct canonical folder with the expected filename pattern.
 - [ ] AC3: Duplicate IDs and invalid parent selections are prevented during creation.
+- [ ] AC4: A reviewed external-agent proposal can use the same canonical creation rules without requiring the direct-create UI or writing a read-only source.
 
 ## Dependencies
 - F-0001
@@ -45,3 +47,4 @@ Direct spec authoring is a core promise of the epic, but the current decompositi
 
 ## Notes
 This feature covers the direct manual authoring path that complements AI-assisted seed expansion.
+F-0031 owns proposal review and lifecycle; this feature remains the single owner of canonical creation and placement. Its original direct UI creation intent is retained.
