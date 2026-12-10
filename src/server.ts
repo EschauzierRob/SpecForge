@@ -4,6 +4,8 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createAuthoringService, AuthoringError } from "./core/authoring/service.ts";
+import type { AuthoringOperation } from "./core/authoring/types.ts";
 
 import { composeRepository } from "./core/ingest/compose.ts";
 import { parseRepository } from "./core/ingest/parse.ts";
@@ -21,6 +23,7 @@ export interface ApiServerOptions {
   host?: string;
   port?: number;
   defaultRepoPath?: string;
+  authoringWritable?: boolean;
 }
 
 export interface ApiServerHandle {
@@ -52,6 +55,7 @@ async function readRequestBody(request: IncomingMessage): Promise<string> {
 
   for await (const chunk of request) {
     chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    if (chunks.reduce((size, item) => size + item.length, 0) > 2_000_000) throw new Error("Request body exceeds 2 MB.");
   }
 
   return Buffer.concat(chunks).toString("utf8");
@@ -177,6 +181,7 @@ async function handleCommandRequest(
 
 export function createSpecForgeApiServer(options: ApiServerOptions = {}): Server {
   const defaultRepoPath = options.defaultRepoPath ?? process.cwd();
+  const authoring = createAuthoringService({ canWrite: () => options.authoringWritable !== false });
 
   return createServer(async (request, response) => {
     response.setHeader("Access-Control-Allow-Origin", "*");
@@ -195,6 +200,43 @@ export function createSpecForgeApiServer(options: ApiServerOptions = {}): Server
     }
 
     const requestUrl = new URL(request.url, `http://${request.headers.host ?? `${DEFAULT_HOST}:${DEFAULT_PORT}`}`);
+
+    if (["/api/authoring/document", "/api/authoring/preview", "/api/authoring/apply"].includes(requestUrl.pathname)) {
+      if (request.method !== "POST") {
+        response.setHeader("Allow", "POST, OPTIONS");
+        sendError(response, 405, "method-not-allowed", "Authoring endpoints require POST.");
+        return;
+      }
+      // These mutation endpoints are local application APIs. Reject cross-site web origins.
+      if (request.headers.origin) {
+        try {
+          const origin = new URL(request.headers.origin);
+          if (!['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname)) throw new Error();
+        } catch { sendError(response, 403, "origin", "Authoring requires a local application origin."); return; }
+      }
+      try {
+        const payload = JSON.parse(await readRequestBody(request));
+        if (!payload || typeof payload.repoPath !== "string" || !payload.repoPath.trim()) throw new Error("Supply a non-empty repoPath.");
+        const adapterOptions: RepositoryAdapterOptions = {};
+        if (payload.adapterProfile !== undefined) {
+          if (!["canonical", "bitbetmatic2"].includes(payload.adapterProfile)) throw new Error("Choose a supported adapterProfile.");
+          adapterOptions.adapterProfile = payload.adapterProfile;
+        }
+        if (requestUrl.pathname.endsWith("/document")) {
+          if (typeof payload.id !== "string") throw new Error("Supply a canonical id.");
+          sendJson(response, 200, await authoring.loadAuthoringDocument(payload.repoPath, payload.id, adapterOptions));
+        } else if (requestUrl.pathname.endsWith("/preview")) {
+          if (payload.attribution !== undefined && (!Array.isArray(payload.attribution) || !payload.attribution.every((a: unknown) => typeof a === "string"))) throw new Error("Attribution must be a list of contributor names.");
+          sendJson(response, 200, await authoring.prepareAuthoring(payload.repoPath, payload.operations as AuthoringOperation[], { ...adapterOptions, attribution: payload.attribution }));
+        } else {
+          if (typeof payload.reviewId !== "string") throw new Error("Supply a reviewId returned by preview.");
+          sendJson(response, 200, await authoring.applyAuthoring(payload.repoPath, payload.reviewId, payload.confirmed, adapterOptions));
+        }
+      } catch (error) {
+        sendJson(response, 400, { error: { code: "authoring-request", message: error instanceof Error ? error.message : String(error) }, issues: error instanceof AuthoringError ? error.issues : undefined });
+      }
+      return;
+    }
 
     if (requestUrl.pathname === "/api/context") {
       if (request.method !== "GET") {

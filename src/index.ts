@@ -1,4 +1,8 @@
 export { composeRepository } from "./core/ingest/compose.ts";
+export { createAuthoringService, loadAuthoringDocument, prepareAuthoring, applyAuthoring, AuthoringError } from "./core/authoring/service.ts";
+export { authoringSections } from "./core/authoring/types.ts";
+export type { AuthoringOptions, AuthoringServiceOptions } from "./core/authoring/service.ts";
+export type { AuthoringDocument, AuthoringFields, AuthoringField, AuthoringOperation, AuthoringIssue, AuthoringReview, AuthoringTarget, AuthoringOutcome, AuthoringWorkspace, PrepareAuthoringResult } from "./core/authoring/types.ts";
 export { bootstrapWorkspace } from "./core/ingest/bootstrap.ts";
 export { discoverOverlayFiles, discoverRepository } from "./core/ingest/discovery.ts";
 export { ingestRepository } from "./core/ingest/ingest.ts";

@@ -880,276 +880,236 @@
     },
     {
       "specId": "F-0019",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "F-0001",
-        "F-0004",
-        "F-0014"
-      ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Implemented and validated in SL-0008 through shared authoring operations/API and direct UI workflows. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md; downstream proposal lifecycle remains SL-0007 work.",
       "tags": [
         "authoring",
         "create",
         "idea-to-spec",
-        "specified",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "F-0020",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "F-0005",
-        "F-0009",
-        "F-0019"
-      ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Implemented and validated in SL-0008 through shared authoring operations/API and direct UI workflows. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md; downstream proposal lifecycle remains SL-0007 work. Follow-up: stale development API restarted and live authoring verified through port 4173; source watch and restart guidance prevent/surface stale-route failures.",
       "tags": [
         "authoring",
         "edit",
         "idea-to-spec",
-        "specified",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "F-0021",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "F-0010",
-        "F-0019",
-        "F-0020"
-      ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Implemented and validated in SL-0008 through shared authoring operations/API and direct UI workflows. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md; downstream proposal lifecycle remains SL-0007 work.",
       "tags": [
         "authoring",
         "guardrails",
         "idea-to-spec",
-        "specified",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "S-0603",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "F-0019"
-      ],
-      "notes": "Template-backed create flow for canonical artifacts. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Implemented and validated in SL-0008 through shared authoring operations/API and direct UI workflows. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md; downstream proposal lifecycle remains SL-0007 work.",
       "tags": [
         "authoring",
         "story",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "S-0604",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "F-0019",
-        "S-0603"
-      ],
-      "notes": "Parent selection, ID allocation, and file placement rules during creation. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Implemented and validated in SL-0008 through shared authoring operations/API and direct UI workflows. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md; downstream proposal lifecycle remains SL-0007 work.",
       "tags": [
         "authoring",
         "story",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "S-0605",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "F-0020"
-      ],
-      "notes": "Edit supported canonical fields without leaving SpecForge. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Implemented and validated in SL-0008 through shared authoring operations/API and direct UI workflows. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md; downstream proposal lifecycle remains SL-0007 work. Follow-up: stale development API restarted and live authoring verified through port 4173; source watch and restart guidance prevent/surface stale-route failures.",
       "tags": [
         "authoring",
         "story",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "S-0606",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "F-0020",
-        "S-0605"
-      ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Implemented and validated in SL-0008 through shared authoring operations/API and direct UI workflows. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md; downstream proposal lifecycle remains SL-0007 work.",
       "tags": [
         "authoring",
         "story",
         "idea-to-spec",
-        "specified",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "S-0607",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "F-0021",
-        "F-0019",
-        "F-0020"
-      ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Implemented and validated in SL-0008 through shared authoring operations/API and direct UI workflows. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md; downstream proposal lifecycle remains SL-0007 work.",
       "tags": [
         "authoring",
         "story",
         "idea-to-spec",
-        "specified",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "S-0608",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "F-0021",
-        "S-0604",
-        "S-0606"
-      ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Implemented and validated in SL-0008 through shared authoring operations/API and direct UI workflows. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md; downstream proposal lifecycle remains SL-0007 work.",
       "tags": [
         "authoring",
         "story",
         "idea-to-spec",
-        "specified",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "T-0603",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "S-0603"
-      ],
-      "notes": "Map authoring form fields onto canonical templates. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Contract/design delivered and verified in validated SL-0008; see docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md.",
       "tags": [
         "authoring",
         "task",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "T-0604",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "S-0604",
-        "T-0603"
-      ],
-      "notes": "Define ID allocation and collision-prevention rules for canonical creation. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Contract/design delivered and verified in validated SL-0008; see docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md.",
       "tags": [
         "authoring",
         "task",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "T-0605",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "S-0605"
-      ],
-      "notes": "Define editable field boundaries and safe markdown round-tripping. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Contract/design delivered and verified in validated SL-0008; see docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md.",
       "tags": [
         "authoring",
         "task",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "T-0606",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "S-0606",
-        "T-0605"
-      ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Contract/design delivered and verified in validated SL-0008; see docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md.",
       "tags": [
         "authoring",
         "task",
         "idea-to-spec",
-        "specified",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "T-0607",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "S-0607"
-      ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Contract/design delivered and verified in validated SL-0008; see docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md.",
       "tags": [
         "authoring",
         "task",
         "idea-to-spec",
-        "specified",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
       "specId": "T-0608",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
-      "dependencies": [
-        "S-0608",
-        "T-0604",
-        "T-0606"
-      ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in ready SL-0008 as the shared canonical-authoring foundation for SL-0007. Registration does not start implementation; initial contract/design work precedes UI and reusable create/edit/guardrail delivery. Direct external prerequisites are delivered; unrelated Board tag-filter work is excluded.",
+      "dependencies": [],
+      "notes": "Contract/design delivered and verified in validated SL-0008; see docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md.",
       "tags": [
         "authoring",
         "task",
         "idea-to-spec",
-        "specified",
         "canonical-authoring",
         "slice:SL-0008",
-        "prerequisite-for:SL-0007"
+        "prerequisite-for:SL-0007",
+        "validated"
       ]
     },
     {
@@ -2769,7 +2729,7 @@
     {
       "sliceId": "SL-0007",
       "title": "Improvement Inbox and cross-project feedback release",
-      "planningStatus": "backlog",
+      "planningStatus": "ready",
       "linkedSpecIds": [
         "F-0023",
         "S-0701",
@@ -2815,7 +2775,7 @@
         {
           "criterionId": "EC-003",
           "description": "SL-0008 has delivered F-0019 canonical creation, F-0020 canonical editing, and F-0021 authoring safeguards with validated evidence, and their shared contracts have been verified for the in-scope F-0031/T-0610 promotion implementation.",
-          "met": false
+          "met": true
         }
       ],
       "scope": {
@@ -3014,6 +2974,11 @@
           "decisionId": "D-007",
           "decision": "Track the F-0019/F-0020/F-0021 prerequisite through separate SL-0008 and require its validated authoring handoff before activating SL-0007.",
           "reason": "User requested a separate coherent authoring slice. Its registration resolves scheduling ownership, not the implementation dependency; SL-0007 remains backlog and B-002 remains open."
+        },
+        {
+          "decisionId": "D-008",
+          "decision": "Resolve B-002 and mark SL-0007 ready after validated SL-0008; retain all unfinished product entries as backlog and do not activate release implementation.",
+          "reason": "Shared authoring contracts and a simulated Feature-update/Story/Task consumer verify the external F-0019/F-0020/F-0021 prerequisite. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md."
         }
       ],
       "blockers": [
@@ -3024,16 +2989,16 @@
         },
         {
           "blockerId": "B-002",
-          "description": "SL-0007 depends on the F-0019/F-0020/F-0021 authoring capabilities now planned in ready SL-0008. Planning that slice does not deliver these prerequisites: keep this blocker open until its validated completion and the F-0031/T-0610 shared-contract handoff is verified.",
-          "status": "open"
+          "description": "SL-0007 depends on the F-0019/F-0020/F-0021 authoring capabilities now planned in ready SL-0008. Planning that slice does not deliver these prerequisites: keep this blocker open until its validated completion and the F-0031/T-0610 shared-contract handoff is verified. Resolved by validated SL-0008 and the simulated F-0031 consumer handoff in docs/reports/canonical-authoring/validation.md; proposal lifecycle implementation remains in this slice.",
+          "status": "resolved"
         }
       ],
-      "nextAction": "Execute ready SL-0008 first and verify its validated canonical-authoring contracts for F-0031/T-0610. Then resolve B-002, confirm all entry criteria, and move SL-0007 to ready before starting the coordinated inbox/promotion/feedback release."
+      "nextAction": "Ready for implementation when requested. Reuse the validated SL-0008 authoring contracts for F-0031/T-0610 and baseline this slice's evidence before activation."
     },
     {
       "sliceId": "SL-0008",
       "title": "Canonical authoring foundation for the feedback release",
-      "planningStatus": "ready",
+      "planningStatus": "done",
       "linkedSpecIds": [
         "F-0019",
         "F-0020",
@@ -3188,17 +3153,29 @@
         {
           "criterionId": "XC-001",
           "description": "The three selected authoring capabilities are delivered against their canonical requirements, with contract documentation and actual UI/shared-operation implementation both demonstrated.",
-          "met": false
+          "met": true,
+          "evidenceIds": [
+            "OE-001",
+            "OE-002",
+            "OE-004"
+          ]
         },
         {
           "criterionId": "XC-002",
           "description": "Successful, rejected, stale, read-only, partial-write, and refresh-failure paths have trustworthy results and actual recorded validation evidence.",
-          "met": false
+          "met": true,
+          "evidenceIds": [
+            "OE-003"
+          ]
         },
         {
           "criterionId": "XC-003",
           "description": "Regression/integration results and the reusable authoring handoff are documented so SL-0007 can verify its entry dependency before activation.",
-          "met": false
+          "met": true,
+          "evidenceIds": [
+            "OE-004",
+            "OE-005"
+          ]
         }
       ],
       "requiredEvidence": [
@@ -3223,7 +3200,69 @@
           "description": "Record targeted/full test results, UI build/typecheck when relevant, source parse/compose/validate, distributed CLI results and baseline differences, plus the authoring contract handoff needed by SL-0007; identify pre-existing failures honestly."
         }
       ],
-      "observedEvidence": [],
+      "observedEvidence": [
+        {
+          "evidenceId": "OE-001",
+          "description": "Reviewed T-0603 through T-0608 contracts and implementation against canonical requirements; field/template, identity/path, preservation, validation/review, application, and refresh decisions are documented.",
+          "satisfies": [
+            "RE-001"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/canonical-authoring.md",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-002",
+          "description": "28 shared-operation/API tests pass with no skips, including all canonical types, byte preservation, and a simulated downstream multi-node consumer.",
+          "satisfies": [
+            "RE-002"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/canonical-authoring/validation.md",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-003",
+          "description": "Failure-path tests pass: combined validation, confirmation/tampering, stale drafts/reviews, actual read-only and junction sources, concurrent services, partial application, safe recovery, and refresh failure.",
+          "satisfies": [
+            "RE-003"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/canonical-authoring/validation.md",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-004",
+          "description": "Real Chrome UI checks pass for all four canonical create/edit/refresh flows, stale review/recovery, unsupported-content preservation, navigation, and mobile layout; screenshots retained.",
+          "satisfies": [
+            "RE-004"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/canonical-authoring/validation.md",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-005",
+          "description": "UI typecheck/build pass; source parse/compose/validate are clean. Full suite has 160 passes and the same single pre-existing document-title failure. Distributed diagnostics match HEAD baseline exactly (2 parser, 29 composition); distributed validate reports zero findings. Consumer handoff documented.",
+          "satisfies": [
+            "RE-005"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/canonical-authoring/validation.md",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-006",
+          "description": "Reproduced authoring/document 404 against the stale running API. Restarted current source in watch mode and verified HTTP 200 for F-0031 directly on 4311 and via localhost:4173. Added watch-mode development startup and actionable stale-route guidance; targeted tests and UI typecheck/build pass.",
+          "satisfies": [
+            "RE-004",
+            "RE-005"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/canonical-authoring/validation.md",
+          "observedAt": "2026-12-10"
+        }
+      ],
       "killCriteria": [
         "A supposedly delivered prerequisite proves unusable or the excluded F-0008 remainder is shown necessary; record the actual blocker and reconsider bounded scope before claiming readiness or success.",
         "Safe content preservation or trustworthy canonical application cannot be demonstrated without changing the agreed product boundary; record the decision rather than silently dropping safeguards."
@@ -3261,10 +3300,31 @@
           "decisionId": "D-006",
           "decision": "Keep F-0031/SL-0007 a downstream consumer rather than an authoring prerequisite.",
           "reason": "Shared authoring contracts can be tested using simulated consumers; requiring the downstream proposal feature would create an artificial planning cycle."
+        },
+        {
+          "decisionId": "D-007",
+          "decision": "Activate SL-0008 and baseline RE-001 through RE-005 without changing their thresholds.",
+          "reason": "User requested implementation. Complete shared contracts, UI, failure-path verification, and downstream handoff before closure."
+        },
+        {
+          "decisionId": "D-008",
+          "decision": "Use one adaptive form, raw section-body editing with preserved unchanged bytes, maximum-plus-one IDs, fresh Epic directories, blocking semantic references, read-only identity/type/parent, exact in-memory reviews, staged writes with explicit partial outcomes, and full refresh.",
+          "reason": "T-0603 through T-0608 contract questions are resolved in docs/canonical-authoring.md and verified through shared/API and actual UI tests. No relocation or proposal lifecycle is implied."
+        },
+        {
+          "decisionId": "D-009",
+          "decision": "Close validated against unchanged RE-001 through RE-005; retain and explicitly report the pre-existing title-test failure and distributed CLI diagnostics.",
+          "reason": "All added authoring checks, browser flows, typecheck/build, and source checks pass. The full-suite failure and distributed diagnostics match the observed baseline and are outside authoring scope."
+        },
+        {
+          "decisionId": "D-010",
+          "decision": "Use Node source watch mode for the development API and explicitly diagnose the stale-authoring-route 404.",
+          "reason": "The existing API process predated SL-0008 and did not reload with Vite HMR. A live restart restored the exact failing F-0031 request via the user's port 4173 proxy."
         }
       ],
       "blockers": [],
-      "nextAction": "Start SL-0008 when implementation is requested, baseline requiredEvidence, complete T-0603 through T-0608 contract decisions, and deliver the corresponding Story-level UI/shared-operation work. After validated completion, verify the authoring handoff in SL-0007 before marking that release ready."
+      "nextAction": "Canonical authoring handoff is validated. Consume the shared contracts in ready SL-0007 when its implementation is requested.",
+      "resolution": "validated"
     }
   ]
 }

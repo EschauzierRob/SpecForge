@@ -124,12 +124,21 @@ Run the Node API bridge in one terminal:
 npm run ui:server
 ```
 
+The development API watches its imported source files and restarts when they change. Restart an API process started before watch mode was enabled once to adopt this behavior. If authoring reports `No API route matches /api/authoring/...`, the browser has loaded newer UI code than the running API; restart `npm run ui:server`, then reopen authoring.
+
 The bridge exposes:
 
 - `GET /api/context`
 - `POST /api/parse`
 - `POST /api/compose`
 - `POST /api/validate`
+- `POST /api/authoring/document`
+- `POST /api/authoring/preview`
+- `POST /api/authoring/apply`
+
+Canonical authoring supports create/edit → review → explicit confirmation → full workspace refresh. See [the shared authoring contract](canonical-authoring.md) for field mappings, safe persistence outcomes, and the SL-0007 integration handoff. The source API exports the same operations for non-UI callers; the distributed inspection CLI remains parse/compose/validate only.
+
+Run `npm run test:authoring` for shared-operation and API checks. `npm run test:authoring:browser` exercises the real UI in installed Chrome/Edge/Chromium, using an isolated temporary repository and browser profile. Set `SPECFORGE_BROWSER` when the browser is installed outside the detected locations. Browser screenshots are saved under `docs/reports/canonical-authoring/`.
 
 ### Start the UI
 

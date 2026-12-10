@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useMemo, useReducer, useRef, useState } from "react";
 
 import { Board } from "./Board";
+import { Authoring } from "./Authoring";
 import { Detail } from "./Detail";
 import { Slices } from "./Slices";
 import { WarningsPanel } from "./WarningsPanel";
@@ -403,6 +404,7 @@ export default function App(): JSX.Element {
     } satisfies UiWorkspaceState;
   });
   const [isBoardDetailOpen, setIsBoardDetailOpen] = useState(false);
+  const [authoring, setAuthoring] = useState<{ repoPath: string; editId?: string }>();
   const [warningsFilters, setWarningsFilters] = useState<WarningsFilters>(() => createWarningsFilters());
   const stateRef = useRef(state);
   const workspaceUrlStateRef = useRef<WorkspaceUrlState>({
@@ -451,6 +453,7 @@ export default function App(): JSX.Element {
   }
 
   async function loadWorkspace(repoPath: string, historyMode: "push" | "replace" | "none"): Promise<void> {
+    if (authoring && repoPath !== authoring.repoPath) setAuthoring(undefined);
     const requestedState: WorkspaceUrlState = {
       ...workspaceUrlStateRef.current,
       repoPath,
@@ -778,7 +781,7 @@ export default function App(): JSX.Element {
           </button>
         </div>
         <div>
-          <h1>Inspect your local spec repository in a stable, read-only workspace.</h1>
+          <h1>Inspect and author your local spec repository.</h1>
           <p className="hero-copy">
           </p>
         </div>
@@ -817,8 +820,25 @@ export default function App(): JSX.Element {
           </div>
 
           {state.errorMessage ? <p className="error-banner">{state.errorMessage}</p> : null}
+          {state.composeResult && <div className="authoring-actions">
+            <button type="button" disabled={state.loadState === "loading" || !!authoring} onClick={() => setAuthoring({ repoPath: state.composeResult!.discovery.repoRoot })}>Create spec</button>
+            <button type="button" disabled={state.loadState === "loading" || !!authoring || !selectedNode} onClick={() => setAuthoring({ repoPath: state.composeResult!.discovery.repoRoot, editId: state.selectedItemId })}>Edit selected spec</button>
+          </div>}
         </section>
 
+        {authoring && state.composeResult?.discovery.repoRoot === authoring.repoPath && <Authoring
+          key={`${authoring.repoPath}:${authoring.editId ?? "create"}`}
+          repoPath={authoring.repoPath} editId={authoring.editId} composeResult={state.composeResult}
+          onClose={() => setAuthoring(undefined)} onReload={() => loadWorkspace(authoring.repoPath, "replace")}
+          onSaved={(workspace, selectedItemId) => {
+            if (stateRef.current.composeResult?.discovery.repoRoot !== authoring.repoPath) return;
+            loadVersionRef.current += 1;
+            dispatch({ type: "loadSucceeded", repoPath: authoring.repoPath, parseResult: toParseResult(workspace.composeResult), ...workspace, selectedItemId });
+            workspaceUrlStateRef.current = { ...workspaceUrlStateRef.current, repoPath: authoring.repoPath, selectedItemId, activeScreen: "Detail" };
+            dispatch({ type: "screenChanged", screen: "Detail" });
+            writeWorkspaceHistory(workspaceUrlStateRef.current, "push");
+          }}
+        />}
         {activePanel}
       </main>
     </div>
