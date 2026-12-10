@@ -1,6 +1,6 @@
 {
   "name": "specforge-local-cli",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "runtime": "specforge/tools/specforge-cli.mjs",
   "launchers": [
     "specforge/bin/specforge.ps1",
@@ -11,14 +11,17 @@
     "parse",
     "compose",
     "ingest",
-    "validate"
+    "validate",
+    "capabilities",
+    "inbox",
+    "feedback"
   ],
   "node": ">=22.0.0",
   "managedFiles": {
     "specforge/bin/specforge": "e097b03dd0341a4589b9116053463929ffe32e92fbfb8b089fa83d97bd449ee0",
     "specforge/bin/specforge.cmd": "16b1835fc67d15fac0a402db1743be2c7883e1cdc0f03a4b5ba7e442912511e0",
     "specforge/bin/specforge.ps1": "3e1afa63d70ea82ad8970dc322c76f32b0c851153787912554fb9903d24d7427",
-    "specforge/tools/README.md": "6696c89c287bc85998416fc4ff8c83b9d46445b5faf18f608ca6aec4d4923264",
-    "specforge/tools/specforge-cli.mjs": "da019067b3ad50ad21a356168c1ca0838ea940ac601a1c61e9aaeb2641cb72b7"
+    "specforge/tools/README.md": "ab5eea65be31b12161bef57d9a7eb42a9e2e7637140418fe64789101f4ff1971",
+    "specforge/tools/specforge-cli.mjs": "64de2618cd5cb639452b6da18a6925beff5e0a691ddc52157ed7c1dad8b8ced3"
   }
 }

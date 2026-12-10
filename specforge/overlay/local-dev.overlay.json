@@ -6,33 +6,64 @@
       "specId": "F-0029",
       "planningStatus": "backlog",
       "blocked": false,
-      "dependencies": ["F-0001", "F-0002", "F-0005", "F-0006"],
+      "dependencies": [
+        "F-0001",
+        "F-0002",
+        "F-0005",
+        "F-0006"
+      ],
       "notes": "Feature specified for item lifecycle dates: explicit metadata/text precedence, per-field Git history recovery, provenance and history limitations, and maintenance during authorized creation/edit flows. Implementation has not started; date-label aliases and persistence representation remain design questions.",
-      "tags": ["ingestion", "metadata", "lifecycle-dates", "git-history"]
+      "tags": [
+        "ingestion",
+        "metadata",
+        "lifecycle-dates",
+        "git-history"
+      ]
     },
     {
       "specId": "S-0207",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["S-0204", "S-0205"],
+      "dependencies": [
+        "S-0204",
+        "S-0205"
+      ],
       "notes": "Implemented and validated in SL-0005: default-off checkbox hides only done cards in done Features; open children, ongoing-Feature completed children, progress, context, and filter lifecycle preserved.",
-      "tags": ["ui", "board", "filtering"]
+      "tags": [
+        "ui",
+        "board",
+        "filtering"
+      ]
     },
     {
       "specId": "T-0208",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["T-0204", "T-0205"],
+      "dependencies": [
+        "T-0204",
+        "T-0205"
+      ],
       "notes": "Delivered in SL-0005. Nine Board tests pass, including both checkbox states across 64 filter combinations; 22 browser checks and a mobile layout check pass. Build/typecheck and SpecForge checks pass. Full suite 131/132 with the pre-existing document-title assertion failure explicitly recorded.",
-      "tags": ["ui", "board", "filtering"]
+      "tags": [
+        "ui",
+        "board",
+        "filtering"
+      ]
     },
     {
       "specId": "F-0028",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["F-0008", "F-0009"],
+      "dependencies": [
+        "F-0008",
+        "F-0009"
+      ],
       "notes": "Board hierarchy delivered in SL-0004 and additional S-0207 completed-Feature work filter delivered in SL-0005. Both slices validated; see docs/reports/board-hierarchy/validation.md and completed-feature-filter.md. No pending work within this Feature.",
-      "tags": ["ui", "board", "hierarchy"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy"
+      ]
     },
     {
       "specId": "S-0203",
@@ -40,31 +71,53 @@
       "blocked": false,
       "dependencies": [],
       "notes": "SL-0004: type controls default to Feature/Story, combine with quick filters, preserve state during refresh/details, and reset on Board re-entry/repository switch. Accessible card variants reviewed.",
-      "tags": ["ui", "board", "hierarchy"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy"
+      ]
     },
     {
       "specId": "S-0204",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["S-0203"],
+      "dependencies": [
+        "S-0203"
+      ],
       "notes": "SL-0004: deterministic cross-status Feature rows, visible-card counts, unresolved groups, and responsive layout validated by selector tests and desktop/mobile browser review.",
-      "tags": ["ui", "board", "hierarchy"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy"
+      ]
     },
     {
       "specId": "S-0205",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["S-0204"],
+      "dependencies": [
+        "S-0204"
+      ],
       "notes": "SL-0004: direct-child done/total progress uses unfiltered data, handles zero/missing statuses, refreshes without changing parent status, and passes automated/browser checks.",
-      "tags": ["ui", "board", "hierarchy"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy"
+      ]
     },
     {
       "specId": "S-0206",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["S-0204"],
+      "dependencies": [
+        "S-0204"
+      ],
       "notes": "SL-0004: Epic and Story context, optional Epic/Task placement, and separate mouse/keyboard detail actions validated without nested buttons or filter changes.",
-      "tags": ["ui", "board", "hierarchy"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy"
+      ]
     },
     {
       "specId": "T-0203",
@@ -72,39 +125,71 @@
       "blocked": false,
       "dependencies": [],
       "notes": "Delivered in SL-0004. Five Board regression tests include all 64 type/quick-filter combinations; browser checks confirm filter lifecycle and non-color card variants.",
-      "tags": ["ui", "board", "hierarchy"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy"
+      ]
     },
     {
       "specId": "T-0204",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["T-0203"],
+      "dependencies": [
+        "T-0203"
+      ],
       "notes": "Delivered in SL-0004. Pure Board projection preserves shared Overview counts and status semantics. Mobile row context is above cards to prevent overlap while horizontally scrolling.",
-      "tags": ["ui", "board", "hierarchy"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy"
+      ]
     },
     {
       "specId": "T-0205",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["T-0204"],
+      "dependencies": [
+        "T-0204"
+      ],
       "notes": "Delivered in SL-0004. Unfiltered direct-child counts and done-status completion validated, including missing overlays, blocked metadata, zero children, and refresh.",
-      "tags": ["ui", "board", "hierarchy"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy"
+      ]
     },
     {
       "specId": "T-0206",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["T-0204"],
+      "dependencies": [
+        "T-0204"
+      ],
       "notes": "Delivered in SL-0004. Optional Epic/Task cards and parent actions reuse selection/drawer/URL behavior; mouse and keyboard review passed.",
-      "tags": ["ui", "board", "hierarchy"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy"
+      ]
     },
     {
       "specId": "T-0207",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["T-0203", "T-0204", "T-0205", "T-0206"],
+      "dependencies": [
+        "T-0203",
+        "T-0204",
+        "T-0205",
+        "T-0206"
+      ],
       "notes": "SL-0004 validation complete: 5 Board tests and 24 browser checks pass; build/typecheck and SpecForge checks pass. Full suite: 127/128, sole pre-existing document-title expectation failure recorded in the validation report.",
-      "tags": ["ui", "board", "hierarchy", "validation"]
+      "tags": [
+        "ui",
+        "board",
+        "hierarchy",
+        "validation"
+      ]
     },
     {
       "specId": "E-0001",
@@ -1281,7 +1366,9 @@
       "specId": "E-0007",
       "planningStatus": "done",
       "notes": "Execution slices are implemented as a first-class operational overlay layer.",
-      "tags": ["execution-slices"]
+      "tags": [
+        "execution-slices"
+      ]
     },
     {
       "specId": "F-0023",
@@ -1343,33 +1430,52 @@
     {
       "specId": "F-0024",
       "planningStatus": "done",
-      "dependencies": ["F-0023", "F-0009"],
-      "tags": ["ui", "execution-slices"]
+      "dependencies": [
+        "F-0023",
+        "F-0009"
+      ],
+      "tags": [
+        "ui",
+        "execution-slices"
+      ]
     },
     {
       "specId": "S-0703",
       "planningStatus": "done",
-      "dependencies": ["S-0702"]
+      "dependencies": [
+        "S-0702"
+      ]
     },
     {
       "specId": "T-0703",
       "planningStatus": "done",
-      "dependencies": ["T-0702"]
+      "dependencies": [
+        "T-0702"
+      ]
     },
     {
       "specId": "F-0025",
       "planningStatus": "done",
       "blocked": false,
-      "dependencies": ["F-0014", "F-0022", "F-0023"],
+      "dependencies": [
+        "F-0014",
+        "F-0022",
+        "F-0023"
+      ],
       "notes": "Valid v0.1 overlays and verified managed CLI artifacts now upgrade safely and idempotently to v0.2.",
-      "tags": ["consumer-upgrade", "execution-slices"]
+      "tags": [
+        "consumer-upgrade",
+        "execution-slices"
+      ]
     },
     {
       "specId": "S-0704",
       "planningStatus": "done",
       "blocked": false,
       "notes": "Bootstrap migrates supported local overlays additively and reports unsupported shapes as skipped.",
-      "dependencies": ["F-0023"]
+      "dependencies": [
+        "F-0023"
+      ]
     },
     {
       "specId": "T-0704",
@@ -1382,89 +1488,126 @@
       "planningStatus": "done",
       "blocked": false,
       "notes": "Verified managed consumer CLI artifacts upgrade to hashed v0.2 tooling; customizations remain untouched.",
-      "dependencies": ["F-0022", "S-0704"]
+      "dependencies": [
+        "F-0022",
+        "S-0704"
+      ]
     },
     {
       "specId": "T-0705",
       "planningStatus": "done",
       "blocked": false,
       "notes": "Implemented versioned artifact identity, safe replacement, partial repair, status reporting, and consumer CLI regression tests.",
-      "dependencies": ["T-0704"]
+      "dependencies": [
+        "T-0704"
+      ]
     },
     {
       "specId": "F-0027",
       "planningStatus": "backlog",
       "blocked": false,
-      "dependencies": ["F-0004", "F-0005", "F-0006", "F-0014"],
+      "dependencies": [
+        "F-0004",
+        "F-0005",
+        "F-0006",
+        "F-0014"
+      ],
       "notes": "Defines the initial read-only Git-backed project source, credential safety, atomic refresh, freshness reporting, and source-parity boundary.",
-      "tags": ["git", "repository-source", "ingestion", "security"]
+      "tags": [
+        "git",
+        "repository-source",
+        "ingestion",
+        "security"
+      ]
     },
     {
       "specId": "S-0801",
       "planningStatus": "backlog",
       "blocked": false,
-      "dependencies": ["F-0004"],
+      "dependencies": [
+        "F-0004"
+      ],
       "notes": "Define Git source configuration, provenance, capability reporting, and atomic server-side acquisition.",
-      "tags": ["git", "acquisition", "story"]
+      "tags": [
+        "git",
+        "acquisition",
+        "story"
+      ]
     },
     {
       "specId": "S-0802",
       "planningStatus": "backlog",
       "blocked": false,
-      "dependencies": ["S-0801"],
+      "dependencies": [
+        "S-0801"
+      ],
       "notes": "Define opaque private-repository credentials, authorization, least privilege, and secret redaction.",
-      "tags": ["git", "credentials", "security", "story"]
+      "tags": [
+        "git",
+        "credentials",
+        "security",
+        "story"
+      ]
     },
     {
       "specId": "S-0803",
       "planningStatus": "backlog",
       "blocked": false,
-      "dependencies": ["S-0801", "F-0005", "F-0006"],
+      "dependencies": [
+        "S-0801",
+        "F-0005",
+        "F-0006"
+      ],
       "notes": "Define explicit atomic refresh, revision/freshness reporting, stale fallback, and source-agnostic ingestion parity.",
-      "tags": ["git", "synchronization", "ingestion", "story"]
+      "tags": [
+        "git",
+        "synchronization",
+        "ingestion",
+        "story"
+      ]
     },
     {
       "specId": "S-0811",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0004"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "S-0812",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0014",
         "F-0022"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "S-0813",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0032"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
@@ -1486,22 +1629,22 @@
     },
     {
       "specId": "F-0030",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0004"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "F-0031",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0030",
@@ -1509,40 +1652,40 @@
         "F-0020",
         "F-0021"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "S-0601",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0004"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "T-0601",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "S-0601"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
@@ -1577,97 +1720,97 @@
     },
     {
       "specId": "S-0609",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "S-0601",
         "F-0022"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "T-0609",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "T-0601",
         "F-0022"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "S-0610",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0019",
         "F-0020",
         "F-0021"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "T-0610",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0019",
         "F-0020",
         "F-0021"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "S-0611",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "S-0601"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "T-0611",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "T-0610",
         "T-0609"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
@@ -1720,23 +1863,23 @@
     },
     {
       "specId": "F-0032",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0014",
         "F-0022"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "F-0033",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0032",
@@ -1744,123 +1887,123 @@
         "F-0023",
         "F-0031"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "T-0811",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0004"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "T-0812",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "T-0811",
         "F-0014",
         "F-0022"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "T-0813",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "T-0811"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "S-0814",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0030",
         "S-0813"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "T-0814",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "T-0813",
         "T-0609"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "S-0815",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "F-0031",
         "F-0023",
         "S-0814"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
     },
     {
       "specId": "T-0815",
-      "planningStatus": "backlog",
+      "planningStatus": "done",
       "blocked": false,
       "dependencies": [
         "T-0814",
         "T-0611",
         "F-0023"
       ],
-      "notes": "Specification restructured in SL-0006; product implementation remains backlog. See docs/reports/idea-to-spec-restructuring.md. Planned in SL-0007 together with F-0023, F-0030, F-0031, F-0032, and F-0033 as one feedback-loop release. F-0031/T-0611 promotion and linkage are in scope; registration does not start implementation. Full release readiness depends on external F-0019/F-0020/F-0021 canonical-authoring support.",
+      "notes": "Implemented and validated in SL-0007 through the initial CLI/agent route. See docs/feedback-workflow.md and docs/reports/feedback/validation.md. Canonical promotion reuses shared authoring; implementation closure and later usage confirmation remain distinct.",
       "tags": [
         "idea-to-spec",
-        "specified",
+        "implemented",
         "release-feedback-loop",
         "slice:SL-0007"
       ]
@@ -1872,7 +2015,11 @@
       "title": "First-class execution slices and evidence",
       "planningStatus": "done",
       "resolution": "validated",
-      "linkedSpecIds": ["E-0007", "F-0023", "F-0024"],
+      "linkedSpecIds": [
+        "E-0007",
+        "F-0023",
+        "F-0024"
+      ],
       "objective": "Deliver a backward-compatible, inspectable execution-slice overlay with honest evidence closure.",
       "hypothesis": "SpecForge can add a bounded operational layer without duplicating the canonical hierarchy or turning incidental fixes into thematic WIP.",
       "entryCriteria": [
@@ -1925,19 +2072,26 @@
           "criterionId": "XC-001",
           "description": "Version 0.1 and valid version 0.2 overlays load successfully.",
           "met": true,
-          "evidenceIds": ["OE-001"]
+          "evidenceIds": [
+            "OE-001"
+          ]
         },
         {
           "criterionId": "XC-002",
           "description": "Invalid lifecycle and evidence state produces deterministic findings.",
           "met": true,
-          "evidenceIds": ["OE-001"]
+          "evidenceIds": [
+            "OE-001"
+          ]
         },
         {
           "criterionId": "XC-003",
           "description": "The CLI, API, and UI expose execution slices without adding canonical nodes.",
           "met": true,
-          "evidenceIds": ["OE-002", "OE-003"]
+          "evidenceIds": [
+            "OE-002",
+            "OE-003"
+          ]
         }
       ],
       "requiredEvidence": [
@@ -1958,7 +2112,9 @@
         {
           "evidenceId": "OE-001",
           "description": "All 110 core tests pass, including slice loader, lifecycle, evidence, WIP, and selector coverage.",
-          "satisfies": ["RE-001"],
+          "satisfies": [
+            "RE-001"
+          ],
           "assessment": "passed",
           "command": "npm test",
           "observedAt": "2026-07-25T00:00:00Z"
@@ -1966,7 +2122,9 @@
         {
           "evidenceId": "OE-002",
           "description": "The Vite production build completes with the execution slice screen.",
-          "satisfies": ["RE-002"],
+          "satisfies": [
+            "RE-002"
+          ],
           "assessment": "passed",
           "command": "npm --prefix ui run build",
           "observedAt": "2026-07-25T00:00:00Z"
@@ -1974,7 +2132,9 @@
         {
           "evidenceId": "OE-003",
           "description": "Repository parse, compose, and validation complete with zero diagnostics and zero findings.",
-          "satisfies": ["RE-003"],
+          "satisfies": [
+            "RE-003"
+          ],
           "assessment": "passed",
           "command": "npm run parse && npm run compose && npm run validate",
           "observedAt": "2026-07-25T00:00:00Z"
@@ -2005,7 +2165,12 @@
       "title": "Consumer upgrade to slice-capable overlay v0.2",
       "planningStatus": "done",
       "resolution": "validated",
-      "linkedSpecIds": ["F-0025", "F-0014", "F-0022", "F-0023"],
+      "linkedSpecIds": [
+        "F-0025",
+        "F-0014",
+        "F-0022",
+        "F-0023"
+      ],
       "objective": "Upgrade an existing untouched SpecForge v0.1 consumer to overlay and local CLI v0.2 in one safe, idempotent bootstrap pass.",
       "hypothesis": "Managed artifact identity and additive overlay migration can make upgrades automatic without overwriting consumer customizations.",
       "entryCriteria": [
@@ -2059,19 +2224,26 @@
           "criterionId": "XC-001",
           "description": "An untouched v0.1 consumer becomes overlay and CLI v0.2 in one load.",
           "met": true,
-          "evidenceIds": ["OE-001", "OE-002"]
+          "evidenceIds": [
+            "OE-001",
+            "OE-002"
+          ]
         },
         {
           "criterionId": "XC-002",
           "description": "A second load is idempotent and a customized runtime is preserved.",
           "met": true,
-          "evidenceIds": ["OE-001"]
+          "evidenceIds": [
+            "OE-001"
+          ]
         },
         {
           "criterionId": "XC-003",
           "description": "The upgraded consumer CLI composes and validates execution slices.",
           "met": true,
-          "evidenceIds": ["OE-002"]
+          "evidenceIds": [
+            "OE-002"
+          ]
         }
       ],
       "requiredEvidence": [
@@ -2092,7 +2264,9 @@
         {
           "evidenceId": "OE-001",
           "description": "Migration regression tests prove additive overlay conversion, verified CLI upgrade, idempotency, partial repair, unsupported-overlay reporting, and customized-runtime preservation.",
-          "satisfies": ["RE-001"],
+          "satisfies": [
+            "RE-001"
+          ],
           "assessment": "passed",
           "command": "npm test",
           "observedAt": "2026-07-25T00:00:00Z"
@@ -2100,7 +2274,9 @@
         {
           "evidenceId": "OE-002",
           "description": "The upgraded repository-local CLI reports v0.2, composes executionSlices, and emits V-203 for two active thematic slices.",
-          "satisfies": ["RE-002"],
+          "satisfies": [
+            "RE-002"
+          ],
           "assessment": "passed",
           "command": "node specforge/tools/specforge-cli.mjs compose|validate <consumer> --json",
           "observedAt": "2026-07-25T00:00:00Z"
@@ -2108,7 +2284,9 @@
         {
           "evidenceId": "OE-003",
           "description": "All 114 tests and the UI production build pass; repository parse and compose have zero diagnostics and validate has zero findings.",
-          "satisfies": ["RE-003"],
+          "satisfies": [
+            "RE-003"
+          ],
           "assessment": "passed",
           "command": "npm test; npm --prefix ui run build; npm run parse; npm run compose; npm run validate",
           "observedAt": "2026-07-25T00:00:00Z"
@@ -2118,7 +2296,9 @@
         "Safe upgrade requires overwriting unverified consumer modifications.",
         "Overlay entry preservation cannot be made deterministic."
       ],
-      "dependencySliceIds": ["SL-0001"],
+      "dependencySliceIds": [
+        "SL-0001"
+      ],
       "decisions": [
         {
           "decisionId": "D-001",
@@ -2729,7 +2909,7 @@
     {
       "sliceId": "SL-0007",
       "title": "Improvement Inbox and cross-project feedback release",
-      "planningStatus": "ready",
+      "planningStatus": "done",
       "linkedSpecIds": [
         "F-0023",
         "S-0701",
@@ -2890,17 +3070,30 @@
         {
           "criterionId": "XC-001",
           "description": "The selected new capabilities are implemented and tested against their canonical requirements, with existing F-0023 behavior preserved.",
-          "met": false
+          "met": true,
+          "evidenceIds": [
+            "OE-001",
+            "OE-002",
+            "OE-006"
+          ]
         },
         {
           "criterionId": "XC-002",
           "description": "The consumer-to-development-project route is exercised end to end using the in-scope review/promotion and source/outcome linkage capabilities, with actual evidence retained.",
-          "met": false
+          "met": true,
+          "evidenceIds": [
+            "OE-003",
+            "OE-006"
+          ]
         },
         {
           "criterionId": "XC-003",
           "description": "Integration checks, consumer adoption instructions, release documentation, and accurate feature/planning statuses are recorded for one coordinated release.",
-          "met": false
+          "met": true,
+          "evidenceIds": [
+            "OE-004",
+            "OE-005"
+          ]
         }
       ],
       "requiredEvidence": [
@@ -2929,7 +3122,68 @@
           "description": "Proposal/promotion and source-linkage results cover author-independent review, combined candidate validation, exact reviewed content, stale inputs, accurate write/refresh failures, preserved prior outcomes, and retry-safe lineage through shared canonical authoring contracts."
         }
       ],
-      "observedEvidence": [],
+      "observedEvidence": [
+        {
+          "evidenceId": "OE-001",
+          "description": "13 targeted feedback/proposal tests pass, including source/distributed record-operation parity, lifecycle/revisions, malformed input, storage/read-only/junction failures and optional collection behavior.",
+          "satisfies": [
+            "RE-001"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/feedback/validation.md",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-002",
+          "description": "Selected transfer/import tests pass for inspected digests, unsupported/malformed packages, stable identities, no-op repeat imports, conflicts, independent similar reports and generic inbox enrichment with unchanged raw facts.",
+          "satisfies": [
+            "RE-002"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/feedback/validation.md",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-003",
+          "description": "Existing sample-consumer fixture upgraded from 0.2.1 to 0.3.0; actual distributed processes capture/inspect/export, separate source processes import twice and promote an existing Feature change, then all four later-use results append independently of implementation evidence. Local fixture only; no live external retest/provenance claim.",
+          "satisfies": [
+            "RE-003"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/feedback/integration.json",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-004",
+          "description": "Existing slice loader/validation regressions pass. Baseline comparison verifies all seven other slices and the five delivered F-0023 entries equal HEAD exactly; distributed inspection diagnostics are unchanged.",
+          "satisfies": [
+            "RE-004"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/feedback/baseline.json",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-005",
+          "description": "Full suite: 173 passes and one pre-existing document-title mismatch (174 total), no skips. UI typecheck/build pass; source parse/compose/validate clean. Distributed retains 2 parser/29 composition diagnostics, identical to HEAD; validate has zero findings. Adoption/release guide documents operations and boundaries.",
+          "satisfies": [
+            "RE-005"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/feedback/validation.md",
+          "observedAt": "2026-12-10"
+        },
+        {
+          "evidenceId": "OE-006",
+          "description": "Shared authoring integration verifies manual/agent multi-source proposals, exact review/confirmation, unresolved/rejected/stale inputs, coherent creates/updates, precise partial effects, refresh failures, interrupted application, retry-safe linkage recovery and preservation of prior Notes/outcomes.",
+          "satisfies": [
+            "RE-006"
+          ],
+          "assessment": "passed",
+          "artifactPath": "docs/reports/feedback/validation.md",
+          "observedAt": "2026-12-10"
+        }
+      ],
       "killCriteria": [
         "The selected release cannot satisfy its external F-0019/F-0020/F-0021 canonical-authoring prerequisites; record an explicit scope/dependency decision instead of silently dropping canonical coverage.",
         "The release would require unapproved telemetry, duplicate idea/evidence stores, or bypassing the existing confirmation/provenance boundaries."
@@ -2979,6 +3233,21 @@
           "decisionId": "D-008",
           "decision": "Resolve B-002 and mark SL-0007 ready after validated SL-0008; retain all unfinished product entries as backlog and do not activate release implementation.",
           "reason": "Shared authoring contracts and a simulated Feature-update/Story/Task consumer verify the external F-0019/F-0020/F-0021 prerequisite. See docs/canonical-authoring.md and docs/reports/canonical-authoring/validation.md."
+        },
+        {
+          "decisionId": "D-009",
+          "decision": "Activate SL-0007 and baseline RE-001 through RE-006 unchanged.",
+          "reason": "User requested implementation; use the validated shared authoring handoff and initial CLI/agent route."
+        },
+        {
+          "decisionId": "D-010",
+          "decision": "Deliver standalone consumer record/exchange operations in CLI 0.3.0 and source-CLI/shared-service promotion through existing canonical authoring.",
+          "reason": "The agreed initial CLI/agent route needs no full inbox UI or native AI. Durable lightweight proposal journals bind separate CLI processes to the exact shared authoring review and enable honest recovery."
+        },
+        {
+          "decisionId": "D-011",
+          "decision": "Close validated against unchanged RE-001 through RE-006 with explicit baseline limitations.",
+          "reason": "Operation, failure, compatibility and complete-loop fixture checks pass. Preserve the pre-existing title-test failure, distributed diagnostics, and historical slice evidence; the fixture is not a live external consumer retest."
         }
       ],
       "blockers": [
@@ -2993,7 +3262,8 @@
           "status": "resolved"
         }
       ],
-      "nextAction": "Ready for implementation when requested. Reuse the validated SL-0008 authoring contracts for F-0031/T-0610 and baseline this slice's evidence before activation."
+      "nextAction": "Delivered initial CLI/agent release. Use docs/feedback-workflow.md for consumer adoption and the complete route; fuller inbox UI and native expansion remain subsequent scope.",
+      "resolution": "validated"
     },
     {
       "sliceId": "SL-0008",

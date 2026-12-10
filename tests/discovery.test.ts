@@ -48,7 +48,7 @@ Bootstrap coverage epic.
   return root;
 }
 
-async function installGeneratedCli(root: string, version: "0.1.0" | "0.2.0" | "0.2.1"): Promise<void> {
+async function installGeneratedCli(root: string, version: "0.1.0" | "0.2.0" | "0.2.1" | "0.3.0"): Promise<void> {
   for (const [relativePath, content] of createCliToolingFileContents(version)) {
     const targetPath = path.join(root, relativePath);
     await mkdir(path.dirname(targetPath), { recursive: true });
@@ -213,7 +213,7 @@ test("discoverRepository bootstraps the overlay directory and seeded local overl
   ]);
   assert.equal(discovery.cliTooling.runtimePath, "specforge/tools/specforge-cli.mjs");
   assert.equal(discovery.cliTooling.manifestPath, "specforge/tools/specforge-cli.manifest.json");
-  assert.equal(discovery.cliTooling.version, "0.2.1");
+  assert.equal(discovery.cliTooling.version, "0.3.0");
 
   const overlayPayload = JSON.parse(
     await readFile(path.join(root, "specforge", "overlay", "local-dev.overlay.json"), "utf8"),
@@ -353,7 +353,7 @@ test("discoverRepository upgrades an untouched v0.1 consumer to v0.2 idempotentl
   assert.equal(migratedOverlay.repositoryId, "legacy-consumer");
   assert.deepEqual(migratedOverlay.entries, legacyEntries);
   assert.deepEqual(migratedOverlay.executionSlices, []);
-  assert.equal(migratedManifest.version, "0.2.1");
+  assert.equal(migratedManifest.version, "0.3.0");
   assert.deepEqual(
     Object.keys(migratedManifest.managedFiles).sort(),
     [
@@ -365,7 +365,7 @@ test("discoverRepository upgrades an untouched v0.1 consumer to v0.2 idempotentl
     ],
   );
   assert.equal(first.cliTooling.status, "available");
-  assert.equal(first.cliTooling.version, "0.2.1");
+  assert.equal(first.cliTooling.version, "0.3.0");
   assert.ok(first.bootstrap.actions.some(
     (action) => action.path === "specforge/overlay/local-dev.overlay.json" && action.operation === "updated",
   ));
@@ -567,6 +567,6 @@ test("managed v0.2.0 CLI upgrades to the shared overlay validator", async () => 
   const root = await createBootstrapCandidate(true);
   await installGeneratedCli(root, "0.2.0");
   const discovery = await discoverRepository(root);
-  assert.equal(discovery.cliTooling.version, "0.2.1");
+  assert.equal(discovery.cliTooling.version, "0.3.0");
   assert.ok(discovery.bootstrap.actions.some((action) => action.path === "specforge/tools/specforge-cli.mjs" && action.operation === "updated"));
 });

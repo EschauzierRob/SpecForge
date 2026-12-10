@@ -191,6 +191,10 @@ Allowed \`planningStatus\` values are \`backlog\`, \`ready\`, \`in_progress\`, \
 Canonical \`## Dependencies\` sections contain semantic/product spec ID dependencies. Overlay \`dependencies\` contains planning or execution metadata.
 
 Do not rewrite canonical specs just to record execution status. Use the overlay file for execution state.
+
+## Optional Feedback
+
+Run the local CLI's \`capabilities\` operation before optional feedback use. \`feedback adopt .\` installs concise guidance without overwriting instructions. Record project ideas in the inbox and meaningful SpecForge experiences in local feedback. Collection is optional: no quotas, invented evidence, unrelated investigation, or unsolicited SpecForge implementation. Missing tooling or logging failures do not fail the primary task; continue assigned work and mandatory spec/overlay checks. Inspect and select before export; nothing is transmitted automatically.
 `;
 }
 

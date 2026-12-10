@@ -11,6 +11,10 @@ import {
   validateRepository,
 } from "./index.ts";
 import type { RepositoryAdapterOptions, WorkspaceBootstrapSummary } from "./core/model/types.ts";
+import { feedbackCommands, runFeedbackCli } from "./core/feedback/cli.ts";
+import { runProposalCli } from "./core/feedback/proposal-cli.ts";
+import { guardMetadata } from "./core/feedback/store.ts";
+import { bootstrapSpecForgeCliTooling } from "./core/ingest/cli-tooling.ts";
 
 type Writer = (message: string) => void;
 
@@ -148,6 +152,13 @@ export async function runCli(
   writeOutput: Writer = console.log,
   writeError: Writer = console.error,
 ): Promise<number> {
+  if (feedbackCommands.includes(args[0])) return runFeedbackCli(args, writeOutput, { adoptTooling: async root => {
+    for (const relative of ["specforge/bin/specforge", "specforge/bin/specforge.ps1", "specforge/bin/specforge.cmd", "specforge/tools/specforge-cli.mjs", "specforge/tools/specforge-cli.manifest.json", "specforge/tools/README.md"]) {
+      const target = await guardMetadata(root, relative, true); await mkdir(path.dirname(target), { recursive: true });
+    }
+    return bootstrapSpecForgeCliTooling(root);
+  } });
+  if (args[0] === "proposal") return runProposalCli(args, writeOutput);
   if (args.length === 0 || !["parse", "compose", "ingest", "validate"].includes(args[0])) {
     printUsage(writeError);
     return 1;

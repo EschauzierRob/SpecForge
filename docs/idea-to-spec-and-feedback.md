@@ -1,6 +1,6 @@
 # Idea-to-Spec and Usage Feedback
 
-This document defines the intended behavior of F-0030/F-0031/F-0018 and E-0008. It is a specification contract, not a claim that the operations below already exist. Product implementation remains backlog. Current local CLI operations are parse, compose, ingest, and validate; do not invoke invented inbox or feedback command names.
+This document defines the product contract of F-0030/F-0031/F-0018 and E-0008. SL-0007 delivers the initial CLI/agent route for F-0030/F-0031/F-0032/F-0033; [the usage guide](feedback-workflow.md) documents actual operations and serialization. Fuller inbox UI, focused expansion context, and native AI generation remain future work.
 
 ## Ownership and data boundaries
 
@@ -109,7 +109,7 @@ Preserve root `AGENTS.md` and customized instruction/tool files. Upgrade trusted
 
 Test source and distributed local CLI behavior using the same contract scenarios: minimal capture, inspection, invalid updates/records, optional failure behavior, and no fabricated metadata. When inbox functionality is introduced, add its operations to that parity check without making observation collection depend on inbox delivery. Consumers identify their actual installed tooling version/capabilities rather than assuming it matches a package manifest elsewhere.
 
-This specification change does not modify bootstrap, current agent instructions, or distributed runtime artifacts. Adoption work is explicitly tracked by S-0812/T-0812.
+S-0812/T-0812 now deliver explicit adoption and source/distributed record-operation parity through CLI 0.3.0. Existing customized instructions are preserved; new generated instructions include optional feedback guidance.
 
 ## Explicit cross-project transfer and interpretation
 
@@ -150,7 +150,7 @@ Later contradictory feedback is appended as new information or renewed work. It 
 | Focused context and fuller UI | Less manual context work and more accessible surfaces | S-0612 and the same underlying records/contracts |
 | Native generation | UI-triggered LLM-assisted proposals | Separate later provider/integration design |
 
-Collection and inbox can be delivered in either order. The first complete loop includes transfer, agent-assisted processing, review/promotion, and manual later-use confirmation; complete UI coverage and native AI do not gate it. Existing authoring specs are backlog work, not a delivered proposal engine. No hard feature dependency should hide these independently useful increments.
+Collection and inbox remain independently usable. The delivered first loop includes transfer, agent-assisted processing, review/promotion through SL-0008 shared authoring, and manual later-use confirmation. Complete inbox UI coverage and native AI remain subsequent work.
 
 The future product acceptance suite must cover:
 

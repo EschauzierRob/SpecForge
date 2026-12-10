@@ -9,7 +9,7 @@ import type {
   WorkspaceBootstrapAction,
 } from "../model/types.ts";
 
-const cliToolingVersion = "0.2.1";
+const cliToolingVersion = "0.3.0";
 const legacyCliToolingVersion = "0.1.0";
 
 const requiredLauncherPaths = [
@@ -89,7 +89,7 @@ function createManifest(
       version,
       runtime: "specforge/tools/specforge-cli.mjs",
       launchers: requiredLauncherPaths,
-      commands: ["parse", "compose", "ingest", "validate"],
+      commands: ["parse", "compose", "ingest", "validate", ...(version === cliToolingVersion ? ["capabilities", "inbox", "feedback"] : [])],
       node: ">=22.0.0",
       ...(managedFiles ? { managedFiles } : {}),
     },
@@ -113,7 +113,7 @@ Use the launchers in \`specforge/bin/\`:
 - \`specforge/bin/specforge validate .\`
 
 The runtime is bootstrapped by SpecForge and should not be edited by hand.
-${managementNote}`;
+${managementNote}${version === cliToolingVersion ? '\nRun `specforge/bin/specforge capabilities` to inspect installed version and operations. CLI 0.3.0 adds local `inbox` and `feedback` operations (JSON input via `--input <file>`). Run `feedback adopt .` for optional guidance; existing instructions are preserved. Upgrade old consumers explicitly with the current source CLI: `feedback adopt <consumerPath>`. Customized, unknown and future artifacts require review. Proposal review/promotion uses the source CLI or exported shared service; it is not included in this standalone consumer runtime.\n' : ""}`;
 }
 
 function createLegacyRuntime(version = cliToolingVersion): string {
@@ -601,6 +601,23 @@ function inlineOverlayModule(file: string, exports: string[]): string {
   return '(() => {\n' + javascript + '\nreturn { ' + exports.join(', ') + ' };\n})()';
 }
 
+// Compile the exact local record operations into the dependency-free consumer runtime.
+// Keep each module scoped so its helpers cannot collide with the legacy inspection CLI.
+function inlineFeedbackModule(file: string): string {
+  const source = readFileSync(new URL("../feedback/" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  let javascript = stripTypeScriptTypes(source, { mode: "strip" });
+  const exported = [...javascript.matchAll(/^export (?:async )?(?:function|class|const) (\w+)/gm)].map(m => m[1]);
+  const namespaces: Record<string, string> = {
+    "node:fs": "feedbackFsConstants", "node:fs/promises": "feedbackFs", "node:crypto": "feedbackCrypto", "node:path": "feedbackPath",
+    "./store.ts": "feedbackStore", "./service.ts": "feedbackService",
+  };
+  javascript = javascript.replace(/^import\s+([\s\S]*?)\s+from\s+"([^"]+)";\s*/gm, (_match, bindings: string, module: string) => {
+    if (!namespaces[module]) throw new Error(`Unsupported feedback runtime dependency: ${module}`);
+    return `const ${bindings.trim()} = ${namespaces[module]};\n`;
+  }).replace(/^export /gm, "").replace(/[ \t]+$/gm, "");
+  return `(() => {\n${javascript}\nreturn { ${exported.join(", ")} };\n})()`;
+}
+
 function createRuntime(version = cliToolingVersion): string {
   const legacy = createLegacyRuntime(version);
   if (version !== cliToolingVersion) return legacy;
@@ -621,9 +638,13 @@ function createRuntime(version = cliToolingVersion): string {
 }
 
 `;
-  return (legacy.slice(0, start) + shared + compose + legacy.slice(end)).replace(
+  const runtime = (legacy.slice(0, start) + shared + compose + legacy.slice(end)).replace(
     '  const findings = [];',
     '  const findings = composeResult.compositionDiagnostics.map(overlayDiagnosticToFinding).filter(Boolean);');
+  const feedback = `\nimport * as feedbackFsConstants from "node:fs";\nimport * as feedbackFs from "node:fs/promises";\nimport * as feedbackCrypto from "node:crypto";\nimport feedbackPath from "node:path";\nconst feedbackStore = ${inlineFeedbackModule("store.ts")};\nconst feedbackService = ${inlineFeedbackModule("service.ts")};\nconst feedbackCli = ${inlineFeedbackModule("cli.ts")};\n`;
+  return runtime.replace('const overlayFilePattern =', feedback + '\nconst overlayFilePattern =').replace(
+    'async function main() {',
+    `async function main() {\n  if (feedbackCli.feedbackCommands.includes(process.argv[2])) {\n    process.exitCode = await feedbackCli.runFeedbackCli(process.argv.slice(2), console.log, { channel: "distributed", version: "${version}" });\n    return;\n  }`);
 }
 
 interface CliToolingManifest {
@@ -659,7 +680,7 @@ function hasExpectedManagedPaths(managedFiles: Record<string, string> | undefine
 }
 
 export function createCliToolingFileContents(
-  version: typeof cliToolingVersion | typeof legacyCliToolingVersion | "0.2.0",
+  version: typeof cliToolingVersion | typeof legacyCliToolingVersion | "0.2.0" | "0.2.1",
 ): Map<string, string> {
   const managedFiles = createManagedFileContents(version);
   const toolsReadme = managedFiles.get("specforge/tools/README.md") ?? "";
@@ -776,8 +797,10 @@ export async function detectSpecForgeCliTooling(repoRoot: string): Promise<SpecF
     const expectedHashes = manifest.version === legacyCliToolingVersion
       ? toManagedHashes(createManagedFileContents(legacyCliToolingVersion))
       : manifest.managedFiles;
-    const hasTrustedManifest = manifest.version !== legacyCliToolingVersion
-      || await hasKnownLegacyManifestIdentity(repoRoot);
+    const hasTrustedManifest = manifest.name === "specforge-local-cli" && (
+      manifest.version === legacyCliToolingVersion
+        ? await hasKnownLegacyManifestIdentity(repoRoot)
+        : ["0.2.0", "0.2.1"].includes(manifest.version) && hasExpectedManagedPaths(manifest.managedFiles));
     status = hasTrustedManifest
       && expectedHashes
       && await verifyPresentManagedFiles(repoRoot, expectedHashes)
@@ -854,7 +877,7 @@ export async function bootstrapSpecForgeCliTooling(repoRoot: string): Promise<Wo
     expectedExistingHashes = await hasKnownLegacyManifestIdentity(repoRoot)
       ? legacyHashes
       : undefined;
-  } else if (manifest?.version && !isFutureVersion(manifest.version)) {
+  } else if (manifest?.name === "specforge-local-cli" && ["0.2.0", "0.2.1"].includes(manifest.version ?? "") && hasExpectedManagedPaths(manifest.managedFiles)) {
     expectedExistingHashes = manifest.managedFiles;
   } else if (!manifest) {
     const presentMatchesCurrent = await verifyPresentManagedFiles(repoRoot, desiredHashes);

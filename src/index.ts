@@ -1,4 +1,11 @@
 export { composeRepository } from "./core/ingest/compose.ts";
+export { captureInbox, listInbox, inspectInbox, updateInbox, dispositionInbox, enrichInbox, captureObservation, listObservations, inspectObservation, exportObservations, importObservations, inspectLinks, removeRecord, recordFollowup, adoptFeedback } from "./core/feedback/service.ts";
+export { createProposalService, prepareProposal, inspectProposal, promoteProposal, recoverProposal, rejectProposal } from "./core/feedback/proposals.ts";
+export { feedbackCapabilities } from "./core/feedback/cli.ts";
+export { FeedbackError, digest as feedbackDigest } from "./core/feedback/store.ts";
+export type { FeedbackPolicy } from "./core/feedback/store.ts";
+export type { InboxRecord, InboxOutcome, Observation, ObservationInput, FeedbackPackage, Followup, FollowupInput, Evidence } from "./core/feedback/types.ts";
+export type { ProposalInput, ProposalArtifact, ProposalServiceOptions } from "./core/feedback/proposals.ts";
 export { createAuthoringService, loadAuthoringDocument, prepareAuthoring, applyAuthoring, AuthoringError } from "./core/authoring/service.ts";
 export { authoringSections } from "./core/authoring/types.ts";
 export type { AuthoringOptions, AuthoringServiceOptions } from "./core/authoring/service.ts";

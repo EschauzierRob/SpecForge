@@ -136,7 +136,9 @@ The bridge exposes:
 - `POST /api/authoring/preview`
 - `POST /api/authoring/apply`
 
-Canonical authoring supports create/edit → review → explicit confirmation → full workspace refresh. See [the shared authoring contract](canonical-authoring.md) for field mappings, safe persistence outcomes, and the SL-0007 integration handoff. The source API exports the same operations for non-UI callers; the distributed inspection CLI remains parse/compose/validate only.
+Canonical authoring supports create/edit → review → explicit confirmation → full workspace refresh. See [the shared authoring contract](canonical-authoring.md) for field mappings, safe persistence outcomes, and the SL-0007 integration handoff. The source API exports the same operations for non-UI callers. Canonical authoring and proposal promotion use the source runtime; consumer record/exchange operations are described below.
+
+CLI 0.3.0 also supplies local inbox and feedback operations. See [the feedback workflow](feedback-workflow.md) for capability inspection, safe consumer adoption, selected transfer, source-CLI proposal promotion, and later usage follow-up. Proposal promotion reuses shared canonical authoring and is exposed by the source CLI/API exports; the consumer runtime supports the record/exchange operations.
 
 Run `npm run test:authoring` for shared-operation and API checks. `npm run test:authoring:browser` exercises the real UI in installed Chrome/Edge/Chromium, using an isolated temporary repository and browser profile. Set `SPECFORGE_BROWSER` when the browser is installed outside the detected locations. Browser screenshots are saved under `docs/reports/canonical-authoring/`.
 

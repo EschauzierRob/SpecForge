@@ -1,0 +1,354 @@
+{
+  "observedAt": "2026-12-10",
+  "scenario": "Existing sample consumer upgraded from 0.2.1 to 0.3.0; distributed capture/inspect/export to separate writable development fixture",
+  "sourceAccess": "Import, enrichment and promotion use only the selected package; no consumer path or source required",
+  "observations": [
+    {
+      "behavior": "The validation error made recovery clear.",
+      "capability": "validate",
+      "sourceAlias": "source-2e9f151c-04e2-4492-8e26-0a44c8190ece",
+      "formatVersion": "1",
+      "id": "obs-14d66396-633b-4dbd-a690-d3e89f443d0a",
+      "recordedAt": "2026-12-10T07:15:58.033Z"
+    },
+    {
+      "behavior": "The validation error made recovery clear.",
+      "capability": "validate",
+      "sourceAlias": "source-2e9f151c-04e2-4492-8e26-0a44c8190ece",
+      "formatVersion": "1",
+      "id": "obs-4d0bd295-ada8-4069-b31c-2902d9e1f6e4",
+      "recordedAt": "2026-12-10T07:15:58.098Z"
+    }
+  ],
+  "firstImport": {
+    "ok": true,
+    "outcomes": [
+      {
+        "id": "obs-14d66396-633b-4dbd-a690-d3e89f443d0a",
+        "status": "imported"
+      },
+      {
+        "id": "obs-4d0bd295-ada8-4069-b31c-2902d9e1f6e4",
+        "status": "imported"
+      }
+    ]
+  },
+  "repeatImport": {
+    "ok": true,
+    "outcomes": [
+      {
+        "id": "obs-14d66396-633b-4dbd-a690-d3e89f443d0a",
+        "status": "already-imported"
+      },
+      {
+        "id": "obs-4d0bd295-ada8-4069-b31c-2902d9e1f6e4",
+        "status": "already-imported"
+      }
+    ]
+  },
+  "inbox": {
+    "title": "A useful idea",
+    "description": "Improve handover context.",
+    "formatVersion": "1",
+    "id": "inbox-e7370d33-6782-476c-abca-090903a0b97f",
+    "createdAt": "2026-12-10T07:15:58.672Z",
+    "updatedAt": "2026-12-10T07:15:59.147Z",
+    "revision": 3,
+    "disposition": "resolved",
+    "relatedItems": [],
+    "sourceObservations": [
+      "obs-14d66396-633b-4dbd-a690-d3e89f443d0a",
+      "obs-4d0bd295-ada8-4069-b31c-2902d9e1f6e4"
+    ],
+    "analyses": [
+      {
+        "observationIds": [
+          "obs-14d66396-633b-4dbd-a690-d3e89f443d0a",
+          "obs-4d0bd295-ada8-4069-b31c-2902d9e1f6e4"
+        ],
+        "rationale": "Retain useful recovery guidance; selected evidence supports enriching existing work.",
+        "at": "2026-12-10T07:15:58.680Z"
+      }
+    ],
+    "activities": [
+      {
+        "proposalId": "proposal-a52ecea5-b450-4dc4-b0e9-c15c1b8b9ade",
+        "inputRevision": 2,
+        "at": "2026-12-10T07:15:58.847Z"
+      }
+    ],
+    "outcomes": [
+      {
+        "kind": "incorporated",
+        "reason": "Confirmed canonical changes persisted; implementation and later benefit remain separate.",
+        "specIds": [
+          "F-0001"
+        ],
+        "proposalId": "proposal-a52ecea5-b450-4dc4-b0e9-c15c1b8b9ade",
+        "reviewedRevision": 2
+      }
+    ],
+    "history": [
+      {
+        "disposition": "captured",
+        "at": "2026-12-10T07:15:58.672Z"
+      },
+      {
+        "disposition": "resolved",
+        "reason": "Confirmed canonical changes persisted; implementation and later benefit remain separate.",
+        "outcome": {
+          "kind": "incorporated",
+          "reason": "Confirmed canonical changes persisted; implementation and later benefit remain separate.",
+          "specIds": [
+            "F-0001"
+          ],
+          "proposalId": "proposal-a52ecea5-b450-4dc4-b0e9-c15c1b8b9ade",
+          "reviewedRevision": 2
+        },
+        "at": "2026-12-10T07:15:59.147Z"
+      }
+    ]
+  },
+  "promotion": {
+    "formatVersion": "1",
+    "id": "proposal-a52ecea5-b450-4dc4-b0e9-c15c1b8b9ade",
+    "createdAt": "2026-12-10T07:15:58.847Z",
+    "input": {
+      "sourceIds": [
+        "inbox-e7370d33-6782-476c-abca-090903a0b97f"
+      ],
+      "attribution": [
+        "Human reviewer",
+        "External agent assistance"
+      ],
+      "assumptions": [
+        "Preserve existing behavior"
+      ],
+      "unresolvedDecisions": [],
+      "operations": [
+        {
+          "mode": "update",
+          "id": "F-0001",
+          "revision": "21a78f627c4a2dc49bc9bb7ce75accdc010e2b98e1b6e985350c282be4638457",
+          "fields": {
+            "summary": "Improved handover support.",
+            "notes": "Keep prior notes.\nSource inbox: inbox-e7370d33-6782-476c-abca-090903a0b97f, reviewed revision 2"
+          }
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "inbox-e7370d33-6782-476c-abca-090903a0b97f",
+        "revision": 2,
+        "digest": "adebbd19429391d81b94e12765bfcef379339efb60893772d5ef0072dbd3c107"
+      }
+    ],
+    "review": {
+      "reviewId": "f16427ad-4143-4e5f-b1dd-7021f3478c13",
+      "revision": "1895996b787e3177100aa2bbe920e52b2c946af4553bf6be742494b1fb8363c4",
+      "expiresAt": "2026-12-10T07:45:58.846Z",
+      "attribution": [
+        "Human reviewer",
+        "External agent assistance"
+      ],
+      "targets": [
+        {
+          "id": "F-0001",
+          "type": "feature",
+          "parentId": "E-0001",
+          "path": "specs/epic-0001-example/feature-0001-example.md",
+          "fields": {
+            "title": "Example",
+            "summary": "Improved handover support.",
+            "problemContext": "Context.",
+            "goals": "- Useful",
+            "nonGoals": "- Unrelated",
+            "requirements": "- [x] R1: Preserve behavior.",
+            "acceptanceCriteria": "- [ ] AC1: Observable.",
+            "dependencies": "- None",
+            "openQuestions": "- None",
+            "notes": "Keep prior notes.\nSource inbox: inbox-e7370d33-6782-476c-abca-090903a0b97f, reviewed revision 2"
+          },
+          "revision": "9312fbf96ef226bcd3b2ec25d4e86fe39c1001311d251d36a0cd7c0a3a1e8cf1",
+          "mode": "update",
+          "before": "# Example\n\n## ID\nF-0001\n\n## Type\nFeature\n\n## Parent\nE-0001\n\n## Summary\nUseful behavior.\n\n## Problem / Context\nContext.\n\n## Goals\n- Useful\n\n## Non-goals\n- Unrelated\n\n## Requirements\n- [x] R1: Preserve behavior.\n\n## Acceptance Criteria\n- [ ] AC1: Observable.\n\n## Dependencies\n- None\n\n## Open Questions\n- None\n\n## Notes\nKeep prior notes.\n",
+          "after": "# Example\n\n## ID\nF-0001\n\n## Type\nFeature\n\n## Parent\nE-0001\n\n## Summary\nImproved handover support.\n\n## Problem / Context\nContext.\n\n## Goals\n- Useful\n\n## Non-goals\n- Unrelated\n\n## Requirements\n- [x] R1: Preserve behavior.\n\n## Acceptance Criteria\n- [ ] AC1: Observable.\n\n## Dependencies\n- None\n\n## Open Questions\n- None\n\n## Notes\nKeep prior notes.\nSource inbox: inbox-e7370d33-6782-476c-abca-090903a0b97f, reviewed revision 2\n"
+        }
+      ]
+    },
+    "confirmation": "6a59aaa5eac920be7af9a2c9e805b67db3b4128936242bfa353fc3f9ffc5fd7c",
+    "status": "promoted",
+    "outcome": {
+      "status": "saved",
+      "canonicalComplete": true,
+      "applied": [
+        "specs/epic-0001-example/feature-0001-example.md"
+      ],
+      "unapplied": [],
+      "issues": []
+    }
+  },
+  "implementationSlice": {
+    "sliceId": "SL-0001",
+    "title": "Fixture recovery improvement",
+    "planningStatus": "done",
+    "linkedSpecIds": [
+      "F-0001"
+    ],
+    "objective": "Verify saved recovery requirements",
+    "hypothesis": "Reviewed content can be saved safely",
+    "scope": {
+      "included": [
+        "F-0001"
+      ],
+      "excluded": [
+        "Live external retest"
+      ]
+    },
+    "work": [
+      {
+        "workId": "PW-001",
+        "specId": "F-0001",
+        "type": "validation",
+        "description": "Verify saved content"
+      }
+    ],
+    "entryCriteria": [],
+    "exitCriteria": [
+      {
+        "criterionId": "XC-001",
+        "description": "Exact saved content verified",
+        "met": true,
+        "evidenceIds": [
+          "OE-001"
+        ]
+      }
+    ],
+    "requiredEvidence": [
+      {
+        "evidenceId": "RE-001",
+        "description": "Saved Feature matches reviewed content"
+      }
+    ],
+    "observedEvidence": [
+      {
+        "evidenceId": "OE-001",
+        "description": "Shared authoring verified exact saved Feature content and lineage",
+        "satisfies": [
+          "RE-001"
+        ],
+        "assessment": "passed",
+        "artifactPath": "specs/epic-0001-example/feature-0001-example.md",
+        "observedAt": "2026-12-10"
+      }
+    ],
+    "decisions": [],
+    "blockers": [],
+    "resolution": "validated"
+  },
+  "followups": [
+    {
+      "observationIds": [
+        "obs-14d66396-633b-4dbd-a690-d3e89f443d0a"
+      ],
+      "inboxIds": [
+        "inbox-e7370d33-6782-476c-abca-090903a0b97f"
+      ],
+      "specIds": [
+        "F-0001"
+      ],
+      "sliceIds": [
+        "SL-0001"
+      ],
+      "result": "not-retested",
+      "description": "Later usage: not-retested. Unknown runtime version; qualitative fixture evidence only.",
+      "evidence": [
+        {
+          "kind": "unavailable",
+          "text": "No supporting evidence supplied."
+        }
+      ],
+      "formatVersion": "1",
+      "id": "followup-59a9cffc-6b30-4350-8d8c-d98f7563cab3",
+      "recordedAt": "2026-12-10T07:15:59.169Z"
+    },
+    {
+      "observationIds": [
+        "obs-14d66396-633b-4dbd-a690-d3e89f443d0a"
+      ],
+      "inboxIds": [
+        "inbox-e7370d33-6782-476c-abca-090903a0b97f"
+      ],
+      "specIds": [
+        "F-0001"
+      ],
+      "sliceIds": [
+        "SL-0001"
+      ],
+      "result": "partially-resolved",
+      "description": "Later usage: partially-resolved. Unknown runtime version; qualitative fixture evidence only.",
+      "evidence": [
+        {
+          "kind": "unavailable",
+          "text": "No supporting evidence supplied."
+        }
+      ],
+      "formatVersion": "1",
+      "id": "followup-3f8f7f2a-c121-4d0f-8e77-536e959f4329",
+      "recordedAt": "2026-12-10T07:15:59.177Z"
+    },
+    {
+      "observationIds": [
+        "obs-14d66396-633b-4dbd-a690-d3e89f443d0a"
+      ],
+      "inboxIds": [
+        "inbox-e7370d33-6782-476c-abca-090903a0b97f"
+      ],
+      "specIds": [
+        "F-0001"
+      ],
+      "sliceIds": [
+        "SL-0001"
+      ],
+      "result": "resolved",
+      "description": "Later usage: resolved. Unknown runtime version; qualitative fixture evidence only.",
+      "evidence": [
+        {
+          "kind": "unavailable",
+          "text": "No supporting evidence supplied."
+        }
+      ],
+      "formatVersion": "1",
+      "id": "followup-086c85a7-e664-4500-ad91-f369f122af3c",
+      "recordedAt": "2026-12-10T07:15:59.184Z"
+    },
+    {
+      "observationIds": [
+        "obs-14d66396-633b-4dbd-a690-d3e89f443d0a"
+      ],
+      "inboxIds": [
+        "inbox-e7370d33-6782-476c-abca-090903a0b97f"
+      ],
+      "specIds": [
+        "F-0001"
+      ],
+      "sliceIds": [
+        "SL-0001"
+      ],
+      "result": "still-present",
+      "description": "Later usage: still-present. Unknown runtime version; qualitative fixture evidence only.",
+      "evidence": [
+        {
+          "kind": "unavailable",
+          "text": "No supporting evidence supplied."
+        }
+      ],
+      "formatVersion": "1",
+      "id": "followup-05137fa3-32eb-4360-bb76-2813c16accd8",
+      "recordedAt": "2026-12-10T07:15:59.191Z"
+    }
+  ],
+  "historicalEvidenceUnchanged": true,
+  "limitation": "Uses local consumer/development fixtures, not a live external consumer retest or new verified external execution evidence."
+}

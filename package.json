@@ -17,7 +17,8 @@
     "ui:server": "node --watch --experimental-strip-types ./src/server.ts",
     "ui:client": "npm --prefix ui run dev",
     "ui:build": "npm --prefix ui run build",
-    "test": "node --experimental-strip-types --experimental-test-isolation=none --test ./tests/discovery.test.ts ./tests/parser.test.ts ./tests/overlay.test.ts ./tests/validation.test.ts ./tests/ingest.test.ts ./tests/inference.test.ts ./tests/drift-fixtures.test.ts ./tests/cli.test.ts ./tests/api.test.ts ./tests/ui-state.test.ts ./tests/recommendation.test.ts ./tests/authoring.test.ts",
+    "test": "node --experimental-strip-types --experimental-test-isolation=none --test ./tests/discovery.test.ts ./tests/parser.test.ts ./tests/overlay.test.ts ./tests/validation.test.ts ./tests/ingest.test.ts ./tests/inference.test.ts ./tests/drift-fixtures.test.ts ./tests/cli.test.ts ./tests/api.test.ts ./tests/ui-state.test.ts ./tests/recommendation.test.ts ./tests/authoring.test.ts ./tests/feedback.test.ts",
+    "test:feedback": "node --experimental-strip-types --test ./tests/feedback.test.ts",
     "test:authoring": "node --experimental-strip-types --test ./tests/authoring.test.ts",
     "test:authoring:browser": "node --experimental-strip-types ./tests/authoring-browser.mjs",
     "ui": "concurrently --kill-others --names SERVER,CLIENT \"npm run ui:server\" \"npm run ui:client\""

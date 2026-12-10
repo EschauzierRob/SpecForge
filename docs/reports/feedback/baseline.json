@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-12-10",
+  "headCommit": "5344e1db018b46314388168d4e10435dd7fc74c2",
+  "results": [
+    {
+      "command": "parse",
+      "parserDiagnostics": 2,
+      "compositionDiagnostics": 0,
+      "validationFindings": 0,
+      "matchesHeadBaseline": true
+    },
+    {
+      "command": "compose",
+      "parserDiagnostics": 2,
+      "compositionDiagnostics": 29,
+      "validationFindings": 0,
+      "matchesHeadBaseline": true
+    },
+    {
+      "command": "validate",
+      "parserDiagnostics": 0,
+      "compositionDiagnostics": 0,
+      "validationFindings": 0,
+      "matchesHeadBaseline": true
+    }
+  ],
+  "historicalSlicesUnchanged": [
+    "SL-0001",
+    "SL-0002",
+    "SL-0003",
+    "SL-0004",
+    "SL-0005",
+    "SL-0006",
+    "SL-0008"
+  ],
+  "baselineEntriesUnchanged": [
+    "F-0023",
+    "S-0701",
+    "S-0702",
+    "T-0701",
+    "T-0702"
+  ]
+}
